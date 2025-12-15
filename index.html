@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>XV Anos Daniella</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:url('images/fundo.jpg') no-repeat center center/cover;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    background:url('images/fotoprincipal.jpeg') no-repeat center center/cover;
+    position:relative;
+    display:flex;
+    align-items:center;
+}
+.overlay{
+    position:absolute;
+    left:8%;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.35);
+    color:#fff;
+    padding:25px 35px;
+    border-radius:12px;
+}
+.overlay h1 span{font-size:6rem;}
+.overlay p{font-size:2rem;}
+
+/* ===== SEÇÕES PADRÃO ===== */
+section{
+    padding:40px 20px;
+    text-align:center;
+}
+h2{
+    font-family:'Great Vibes', cursive;
+    font-size:4rem;
+}
+
+/* ===== MENSAGEM ===== */
+.recado-noivos{
+    max-width:800px;
+    margin:auto;
+}
+.recado-noivos p{
+    font-size:1.25rem;
+    line-height:1.7;
+}
+
+/* ===== MAPA ===== */
+iframe{
+    width:90%;
+    max-width:600px;
+    height:300px;
+    border-radius:10px;
+    border:none;
+}
+
+/* ===== LISTA DE PRESENTES ===== */
+.lista-presentes{
+    max-width:700px;
+    margin:30px auto 0;
+}
+.lista-presentes img{
+    width:100%;
+    max-width:320px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.lista-presentes img:hover{
+    transform:scale(1.05);
+}
+.conteudo-presentes{
+    display:none;
+    margin-top:20px;
+    background:#fff;
+    border-radius:12px;
+    padding:20px;
+    text-align:left;
+}
+.conteudo-presentes ul{
+    padding-left:20px;
+}
+.botao-fechar{
+    margin-top:15px;
+    display:inline-block;
+    background:#0446a8;
+    color:#fff;
+    padding:10px 25px;
+    border-radius:6px;
+    cursor:pointer;
+    text-align:center;
+}
+
+/* ===== GALERIA ===== */
+.galeria-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+    max-width:1200px;
+    margin:auto;
+}
+.galeria-grid img{
+    width:100%;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.galeria-grid img:hover{transform:scale(1.05);}
+
+/* ===== BLOCO CONFIRMAÇÃO + RECADOS ===== */
+.bloco-final{
+    max-width:600px;
+    margin:0 auto;
+}
+.bloco-final section{
+    padding:30px 0;
+}
+
+/* ===== FORMULÁRIOS ===== */
+form{
+    margin-top:20px;
+}
+form input, form textarea{
+    width:100%;
+    padding:14px;
+    margin:8px 0;
+    font-size:1rem;
+}
+form button{
+    background:#0446a8;
+    color:#fff;
+    border:none;
+    padding:12px 30px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* ===== RECADOS ===== */
+#listaRecados{
+    margin-top:25px;
+}
+.recado-item{
+    background:#fff;
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.15);
+}
+.recado-nome{
+    font-weight:bold;
+    color:#0446a8;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:rgba(153, 126, 144, 0.7);
+    padding:20px;
+    text-align:center;
+}
+
+/* ===== MODAL GALERIA ===== */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+.modal img{
+    max-width:90%;
+    max-height:85%;
+    border-radius:12px;
+}
+.modal button{
+    position:absolute;
+    background:none;
+    color:white;
+    border:none;
+    font-size:2.5rem;
+    cursor:pointer;
+}
+.close{top:20px;right:30px;}
+.prev{left:30px;}
+.next{right:30px;}
+
+/* ===== RESPONSIVO ===== */
+@media(max-width:1024px){
+    .galeria-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:768px){
+    .overlay{
+        left:5%;
+        right:5%;
+        text-align:center;
+    }
+    .overlay h1 span{font-size:3.2rem;}
+    .overlay p{font-size:1.3rem;}
+    h2{font-size:3rem;}
+}
+@media(max-width:480px){
+    .galeria-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+    <div class="overlay">
+        <h1><span>Daniella</span></h1>
+        <p>Meus XV Anos<br>10 de Janeiro de 2025</p>
+    </div>
+</header>
+
+<section class="recado-noivos">
+    <h2>Mensagem Especial</h2>
+    <p>
+Com o coração cheio de alegria, quero agradecer a cada um de vocês por estarem aqui hoje. Este momento é muito especial para mim, pois marca uma nova fase da minha vida, e poder vivê-lo ao lado de pessoas tão importantes torna tudo ainda mais inesquecível.
+
+Cada sorriso, cada abraço e cada palavra de carinho significam muito para mim. Obrigada por fazerem parte da minha história e por compartilharem esse dia tão sonhado. Que essa noite fique guardada para sempre em nossos corações, repleta de amor, felicidade e boas lembranças.
+
+Sejam muito bem-vindos e aproveitem cada instante comigo 💙✨
+
+Com carinho,
+Daniella
+    </p>
+</section>
+
+<section class="evento">
+    <h2>Local</h2>
+    <p><strong>Data:</strong> 10 de janeiro de 2025</p>
+    <p><strong>Local:</strong> Iate Clube Rio das Ostras</p>
+    <iframe src="https://www.google.com/maps?q=Iate+Clube+Rio+das+Ostras&output=embed"></iframe>
+
+    <div class="lista-presentes">
+        <h2>Lista de Presentes</h2>
+        <p><strong>Quer me presentear? </strong> Clique na imagem abaixo.</p>
+
+        <img src="images/lista-presentes.png" onclick="togglePresentes()">
+        <div class="conteudo-presentes" id="presentesBox">
+            <strong>PERFUMES:</strong>
+            <ul>
+                <li>Liz</li>
+                <li>Lily</li>
+                <li>Egeo</li>
+                <li>Floratta</li>
+                <li>Cecita - Boticário</li>
+            </ul>
+            <strong>HIDRATANTES:</strong>
+            <ul>
+                <li>Lily</li>
+            </ul>
+            <strong>ROUPAS:</strong>
+            <ul>
+                <li>Tam M</li>
+                <li>Blusa do Fluminense</li>
+            </ul>
+            <strong>SAPATO:</strong>
+            <ul>
+                <li>Tam 36</li>
+            </ul>
+            <strong>PIX:</strong>
+            <p>danielladaniellafreitas@gmail.com</p>
+
+            <div class="botao-fechar" onclick="togglePresentes()">Minimizar</div>
+        </div>
+    </div>
+</section>
+
+<section class="galeria">
+    <h2>Galeria de Fotos</h2>
+    <div class="galeria-grid">
+        <img src="images/foto1.jpeg">
+        <img src="images/foto2.jpeg">
+        <img src="images/foto3.jpeg">
+        <img src="images/foto4.jpeg">
+        <img src="images/foto5.jpeg">
+        <img src="images/foto6.jpeg">
+        <img src="images/foto7.jpeg">
+        <img src="images/foto8.jpeg">
+        <img src="images/foto9.jpeg">
+        <img src="images/foto4.jpeg">
+    </div>
+</section>
+
+<div class="bloco-final">
+
+<section class="presenca">
+    <h2>Confirme sua presença</h2>
+    <form onsubmit="enviarWhatsApp(event)">
+        <input type="text" id="nomePresenca1" placeholder="Seu nome" required>
+        <input type="text" id="nomePresenca2" placeholder="Acompanhante 1 (opcional)">
+        <input type="text" id="nomePresenca3" placeholder="Acompanhante 2 (opcional)">
+        <button type="submit">Confirmar Presença</button>
+    </form>
+</section>
+
+<section class="recados">
+    <h2>Deixe seu recado</h2>
+    <form id="formRecado">
+        <input type="text" id="nomeRecado" placeholder="Seu nome" required>
+        <textarea id="mensagemRecado" placeholder="Deixe uma mensagem especial" required></textarea>
+        <button type="submit">Enviar Recado</button>
+    </form>
+    <div id="listaRecados"></div>
+</section>
+
+</div>
+
+<footer>
+    XV Anos da Daniella 💙
+</footer>
+
+<div class="modal" id="modal">
+    <button class="close" onclick="fechar()">×</button>
+    <button class="prev" onclick="anterior()">‹</button>
+    <img id="modalImg">
+    <button class="next" onclick="proxima()">›</button>
+</div>
+
+<script>
+function togglePresentes(){
+    const box = document.getElementById("presentesBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+/* ===== URLs GOOGLE SHEETS ===== */
+const urlPresenca = "https://script.google.com/macros/s/AKfycbwUi2jsLkFkAG6VHhwJvrpxMJ8TKyy1U59XQbmaIg_3eKfd-VJhIH5K-qDXIW_VnDaF/exec";
+const urlRecados  = "https://script.google.com/macros/s/AKfycbweS3f7Q9BQHb5dt_ZZjndMeZMTJBae7euwBs5SFd1YI4n2mNaclgAEKocudB05PEkp/exec";
+
+/* ===== GALERIA ===== */
+const imagens = document.querySelectorAll(".galeria-grid img");
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("modalImg");
+let index = 0;
+
+imagens.forEach((img,i)=>{
+    img.onclick = ()=>{
+        index = i;
+        abrir();
+    }
+});
+function abrir(){ modal.style.display="flex"; modalImg.src=imagens[index].src; }
+function fechar(){ modal.style.display="none"; }
+function proxima(){ index=(index+1)%imagens.length; abrir(); }
+function anterior(){ index=(index-1+imagens.length)%imagens.length; abrir(); }
+
+/* ===== CONFIRMAÇÃO PRESENÇA ===== */
+function enviarWhatsApp(e){
+    e.preventDefault();
+
+    const n1 = nomePresenca1.value.trim();
+    const n2 = nomePresenca2.value.trim();
+    const n3 = nomePresenca3.value.trim();
+    if(!n1) return;
+
+    fetch(urlPresenca,{
+        method:"POST",
+        mode:"no-cors",
+        body:JSON.stringify({
+            nome:n1,
+            acomp1:n2,
+            acomp2:n3
+        })
+    });
+
+    let msg = `Olá, aqui é ${n1}`;
+    if(n2 || n3){
+        msg += `, confirmo presença com `;
+        let a=[];
+        if(n2) a.push(n2);
+        if(n3) a.push(n3);
+        msg += a.join(" e ");
+    }
+    msg += ` nos XV Anos da Daniella 🎉💙`;
+
+    window.open(`https://wa.me/5522997379317?text=${encodeURIComponent(msg)}`);
+}
+
+/* ===== MURAL DE RECADOS ===== */
+document.getElementById("formRecado").addEventListener("submit", e=>{
+    e.preventDefault();
+
+    const nome = nomeRecado.value.trim();
+    const mensagem = mensagemRecado.value.trim();
+    if(!nome || !mensagem) return;
+
+    fetch(urlRecados,{
+        method:"POST",
+        mode:"no-cors",
+        body:JSON.stringify({nome, mensagem})
+    }).then(()=>{
+        nomeRecado.value="";
+        mensagemRecado.value="";
+        carregarRecados();
+    });
+});
+
+function carregarRecados(){
+    fetch(urlRecados)
+    .then(r=>r.json())
+    .then(d=>{
+        listaRecados.innerHTML="";
+        d.reverse().forEach(r=>{
+            listaRecados.innerHTML+=`
+            <div class="recado-item">
+                <div class="recado-nome">${r.nome}</div>
+                <div>${r.mensagem}</div>
+            </div>`;
+        });
+    });
+}
+carregarRecados();
+</script>
+
+</body>
+</html>
